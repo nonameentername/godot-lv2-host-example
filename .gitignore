@@ -8,7 +8,7 @@
 .sconsign.dblite
 .vs
 .vscode
-addons/lv2-host
+addons/audio-plugin-host
 
 build
 build-log.txt

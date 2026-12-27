@@ -1,26 +1,28 @@
 extends Node2D
 
-var amsynth: Lv2Instance
+var amsynth: AudioPluginHostInstance
 
 
 func _ready():
-	Lv2Server.lv2_ready.connect(_on_lv2_ready)
+	AudioPluginHostServer.plugin_ready.connect(_on_plugin_ready)
 
 
 func _update_volume(value):
-	amsynth.send_input_control_channel(14, value)
+	amsynth.set_input_parameter(14, value)
 
 
 func _update_lfo_freq(value):
-	amsynth.send_input_control_channel(15, value)
+	amsynth.set_input_parameter(15, value)
 
 
 func _update_freq_mod_amount(value):
-	amsynth.send_input_control_channel(19, value)
+	amsynth.set_input_parameter(19, value)
 
 
-func _on_lv2_ready(_name):
-	amsynth = Lv2Server.get_instance(_name)
+func _on_plugin_ready(_name):
+	amsynth = AudioPluginHostServer.get_instance(_name)
+	if amsynth == null:
+		return
 
 	_update_volume(1)
 	_update_freq_mod_amount(1)
